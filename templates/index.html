@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChessMate — Play with friends</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-icon">♞</span> Chess<span>Mate</span></a>
+      <div class="online"><i></i> FRIENDS MODE</div>
+    </header>
+
+    <section id="lobby" class="lobby">
+      <div class="hero">
+        <div class="eyebrow">YOUR BOARD. YOUR FRIENDS. YOUR MOVE.</div>
+        <h1>Make your<br><em>next move.</em></h1>
+        <p>Challenge a friend to a private chess match. No account, no fuss — just chess.</p>
+        <div class="lobby-card">
+          <label for="playerName">YOUR DISPLAY NAME</label>
+          <input id="playerName" maxlength="20" placeholder="e.g. KnightRider" value="Guest">
+          <label for="colorChoice" class="color-label">CHOOSE YOUR SIDE</label>
+          <select id="colorChoice" class="color-select">
+            <option value="white">White</option>
+            <option value="black">Black</option>
+          </select>
+          <button id="createBtn" class="primary">Create a room <span>↗</span></button>
+          <div class="or"><span></span> OR JOIN A FRIEND <span></span></div>
+          <div class="join-row">
+            <input id="roomCodeInput" maxlength="6" placeholder="ROOM CODE">
+            <button id="joinBtn" class="secondary">Join</button>
+          </div>
+          <div id="lobbyError" class="error"></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-glow"></div>
+        <div class="art-board">
+          <div>♜</div><div>♞</div><div>♝</div><div>♛</div>
+          <div>♟</div><div class="dark">♟</div><div>♟</div><div class="dark">♟</div>
+          <div class="dark">♙</div><div>♙</div><div class="dark">♙</div><div>♙</div>
+          <div>♖</div><div class="dark">♘</div><div>♗</div><div class="dark">♔</div>
+        </div>
+        <div class="floating-note">♟ &nbsp; THINK. PLAY. REPEAT.</div>
+      </div>
+    </section>
+
+    <section id="game" class="game hidden">
+      <div class="game-heading">
+        <div><div class="eyebrow">PRIVATE MATCH</div><h2>Chess <em>arena</em></h2></div>
+        <button id="leaveBtn" class="text-button">← Leave game</button>
+      </div>
+      <div class="game-layout">
+        <div class="board-column">
+          <div class="player-strip" id="opponentStrip">
+            <div class="avatar">♚</div><div class="player-info"><strong id="opponentName">Waiting for friend…</strong><small>OPPONENT</small></div><span class="player-color" id="opponentColor">BLACK</span>
+          </div>
+          <div class="board-frame"><div id="chessboard" class="chessboard"></div></div>
+          <div class="player-strip you">
+            <div class="avatar">♔</div><div class="player-info"><strong id="yourName">You</strong><small>YOU</small></div><span class="player-color" id="yourColor">WHITE</span>
+          </div>
+        </div>
+        <aside class="side-panel">
+          <div class="room-card">
+            <div class="panel-label">ROOM CODE</div>
+            <div class="room-code-line"><strong id="roomCode">------</strong><button id="copyBtn" title="Copy room code">▢</button></div>
+            <p>Share this code with your friend to invite them.</p>
+          </div>
+          <div class="status-card"><div class="panel-label">GAME STATUS</div><div id="gameStatus" class="status-text">Waiting for players…</div><div class="turn-indicator"><i id="turnDot"></i><span id="turnText">White to move</span></div></div>
+          <div class="moves-card"><div class="panel-label">MOVE HISTORY</div><ol id="moveList" class="move-list"><li class="empty-moves">Moves will appear here</li></ol></div>
+          <button id="restartBtn" class="secondary full">↻ &nbsp; New game</button>
+        </aside>
+      </div>
+      <section class="chat-card">
+        <div class="chat-heading">
+          <div><div class="panel-label">FRIENDS CHAT</div><strong>Talk with your opponent</strong></div>
+          <span class="chat-private">PRIVATE ROOM</span>
+        </div>
+        <div id="chatMessages" class="chat-messages">
+          <div class="chat-empty">Say hello to your friend 👋</div>
+        </div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" maxlength="300" placeholder="Type a message…" autocomplete="off">
+          <button class="primary" type="submit">Send</button>
+        </form>
+      </section>
+      <div id="gameError" class="error game-error"></div>
+    </section>
+    <footer>CHESSMATE <span>•</span> BUILT FOR FRIENDS</footer>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
