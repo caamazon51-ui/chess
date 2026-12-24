@@ -216,7 +216,14 @@ def disconnect():
         send_state(code)
 
 
+# if __name__ == "__main__":
+#     print("ChessMate is starting...")
+#     print("Open http://127.0.0.1:5000 in your browser")
+#     socketio.run(app, host="127.0.0.1", port=5000, debug=True, allow_unsafe_werkzeug=True)
+import os
+# ...
 if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5000))
     print("ChessMate is starting...")
-    print("Open http://127.0.0.1:5000 in your browser")
-    socketio.run(app, host="127.0.0.1", port=5000, debug=True, allow_unsafe_werkzeug=True)
+    print(f"Open http://0.0.0.0:{port} in your browser")
+    socketio.run(app, host="0.0.0.0", port=port, debug=False, allow_unsafe_werkzeug=True)
